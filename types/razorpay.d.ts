@@ -15,13 +15,24 @@ interface RazorpayOptions {
   handler: (response: RazorpayPaymentResponse) => void;
   prefill?: { name?: string; email?: string; contact?: string };
   theme?: { color?: string };
-  modal?: { ondismiss?: () => void };
+  modal?: {
+    ondismiss?: () => void;
+    escape?: boolean;
+    confirm_close?: boolean;
+    backdropclose?: boolean;
+  };
   retry?: { enabled: boolean; max_count?: number };
+  timeout?: number;
+  config?: {
+    display?: {
+      language?: string;
+    };
+  };
 }
 
 interface RazorpayInstance {
   open(): void;
-  on(event: string, handler: () => void): void;
+  on(event: string, handler: (...args: any[]) => void): void;
 }
 
 interface RazorpayConstructor {
