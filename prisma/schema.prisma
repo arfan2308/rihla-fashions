@@ -1,0 +1,576 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ─── Enums ─────────────────────────────────────────────────────────────────
+
+enum RoleName {
+  CUSTOMER
+  ADMIN
+  MANAGER
+  VIEWER
+}
+
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  PAYMENT_FAILED
+  RETURNED
+}
+
+enum CouponType {
+  PERCENTAGE
+  FIXED
+  FREESHIPPING
+}
+
+enum BannerType {
+  HERO
+  PROMO
+  CATEGORY
+}
+
+enum EmailStatus {
+  SENT
+  FAILED
+}
+
+// ─── 1. roles ───────────────────────────────────────────────────────────────
+
+model Role {
+  id        String   @id @default(cuid())
+  name      RoleName @unique
+  users     User[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("roles")
+}
+
+// ─── 2. users ───────────────────────────────────────────────────────────────
+
+model User {
+  id                   String    @id @default(cuid())
+  email                String    @unique
+  name                 String
+  firstName            String?
+  lastName             String?
+  password             String?
+  googleId             String?   @unique
+  provider             String?   // GOOGLE, LOCAL, or null for legacy
+  avatar               String?
+  isActive             Boolean   @default(true)
+  emailVerified        Boolean   @default(false)
+  locale               String?
+  timeZone             String?
+  lastLoginAt          DateTime?
+  lastLoginProvider    String?   // GOOGLE, LOCAL
+  lastLoginIp          String?
+  lastLoginUserAgent   String?
+  failedLoginAttempts  Int       @default(0)
+  lockedUntil          DateTime?
+  resetPasswordToken   String?
+  resetPasswordExpiry  DateTime?
+  refreshTokenHash     String?
+  roleId               String
+  role                 Role      @relation(fields: [roleId], references: [id])
+  phone                String?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  addresses  Address[]
+  orders     Order[]
+  reviews    Review[]
+  cart       Cart?
+  wishlists  Wishlist[]
+  auditLogs  AuditLog[]
+
+  @@index([email])
+  @@map("users")
+}
+
+// ─── 3. categories ──────────────────────────────────────────────────────────
+
+model Category {
+  id              String     @id @default(cuid())
+  name            String
+  slug            String     @unique
+  description     String?
+  image           String?
+  imageAlt        String?
+  parentId        String?
+  parent          Category?  @relation("CategoryToSubcategory", fields: [parentId], references: [id])
+  children        Category[] @relation("CategoryToSubcategory")
+  sortOrder       Int        @default(0)
+  isActive        Boolean    @default(true)
+  seoTitle        String?
+  metaDescription String?
+  canonicalUrl    String?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  products      Product[]
+  homepageItems  HomepageCategoryItem[]
+
+  @@map("categories")
+}
+
+// ─── 4. products ────────────────────────────────────────────────────────────
+
+model Product {
+  id              String        @id @default(cuid())
+  name            String
+  slug            String        @unique
+  description     String?
+  categoryId      String
+  category        Category      @relation(fields: [categoryId], references: [id])
+  price           Decimal       @db.Decimal(10, 2)
+  salePrice       Decimal?      @db.Decimal(10, 2)
+  status          ProductStatus @default(DRAFT)
+  isFeatured      Boolean       @default(false)
+  isNewArrival    Boolean       @default(false)
+  isBestSeller    Boolean       @default(false)
+  tags            String[]
+  seoTitle        String?
+  metaDescription String?
+  canonicalUrl    String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  variants      ProductVariant[]
+  images        ProductImage[]
+  reviews       Review[]
+  orderItems    OrderItem[]
+  wishlists     Wishlist[]
+  cartItems     CartItem[]
+  homepageItems HomepageCategoryProduct[]
+
+  @@index([categoryId])
+  @@index([status])
+  @@index([isFeatured])
+  @@index([isNewArrival])
+  @@index([isBestSeller])
+  @@index([tags], type: Gin)
+  @@map("products")
+}
+
+// ─── 5. product_variants ────────────────────────────────────────────────────
+
+model ProductVariant {
+  id                String    @id @default(cuid())
+  productId         String
+  product           Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sku               String    @unique
+  attributes        Json
+  price             Decimal?  @db.Decimal(10, 2)
+  salePrice         Decimal?  @db.Decimal(10, 2)
+  stockQuantity     Int       @default(0)
+  reservedQuantity  Int       @default(0)
+  initialStock      Int       @default(0)
+  lowStockThreshold Int       @default(5)
+  reservedUntil     DateTime?
+  lastUpdatedBy     String?
+  isActive          Boolean   @default(true)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  orderItems OrderItem[]
+  cartItems  CartItem[]
+
+  @@index([productId])
+  @@map("product_variants")
+}
+
+// ─── 6. product_images ──────────────────────────────────────────────────────
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  publicId  String
+  alt       String?
+  width     Int?
+  height    Int?
+  sortOrder Int      @default(0)
+  isPrimary Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([productId])
+  @@map("product_images")
+}
+
+// ─── 7. reviews ─────────────────────────────────────────────────────────────
+
+model Review {
+  id         String   @id @default(cuid())
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rating     Int
+  title      String?
+  body       String?
+  isVerified Boolean  @default(false)
+  isApproved Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([productId])
+  @@index([userId])
+  @@map("reviews")
+}
+
+// ─── 8. addresses ───────────────────────────────────────────────────────────
+
+model Address {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label     String?
+  name      String
+  phone     String
+  line1     String
+  line2     String?
+  city      String
+  state     String
+  pincode   String
+  country   String   @default("India")
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("addresses")
+}
+
+// ─── 9. carts ───────────────────────────────────────────────────────────────
+
+model Cart {
+  id        String     @id @default(cuid())
+  userId    String     @unique
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     CartItem[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@map("carts")
+}
+
+// ─── 10. cart_items ─────────────────────────────────────────────────────────
+
+model CartItem {
+  id        String         @id @default(cuid())
+  cartId    String
+  cart      Cart           @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product        @relation(fields: [productId], references: [id])
+  variantId String
+  variant   ProductVariant @relation(fields: [variantId], references: [id])
+  quantity  Int            @default(1)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@index([cartId])
+  @@map("cart_items")
+}
+
+// ─── 11. wishlists ──────────────────────────────────────────────────────────
+
+model Wishlist {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+  @@map("wishlists")
+}
+
+// ─── 12. coupons ────────────────────────────────────────────────────────────
+
+model Coupon {
+  id             String     @id @default(cuid())
+  code           String     @unique
+  type           CouponType
+  value          Decimal    @db.Decimal(10, 2)
+  minOrderAmount Decimal?   @db.Decimal(10, 2)
+  maxDiscount    Decimal?   @db.Decimal(10, 2)
+  usageLimit     Int?
+  usageCount     Int        @default(0)
+  isActive       Boolean    @default(true)
+  startsAt       DateTime?
+  expiresAt      DateTime?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  usages CouponUsage[]
+  orders Order[]
+
+  @@map("coupons")
+}
+
+// ─── 13. orders ─────────────────────────────────────────────────────────────
+
+model Order {
+  id                String      @id @default(cuid())
+  orderNumber       String      @unique
+  userId            String
+  user              User        @relation(fields: [userId], references: [id])
+  status            OrderStatus @default(PENDING)
+  addressSnapshot   Json
+  subtotal          Decimal     @db.Decimal(10, 2)
+  discount          Decimal     @default(0) @db.Decimal(10, 2)
+  shippingCharge    Decimal     @default(0) @db.Decimal(10, 2)
+  total             Decimal     @db.Decimal(10, 2)
+  couponId          String?
+  coupon            Coupon?     @relation(fields: [couponId], references: [id])
+  razorpayOrderId   String?   @unique
+  razorpayPaymentId String?
+  razorpaySignature String?
+  trackingNumber    String?
+  notes             String?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  items       OrderItem[]
+  couponUsage CouponUsage?
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt(sort: Desc)])
+  @@map("orders")
+}
+
+// ─── 14. order_items ────────────────────────────────────────────────────────
+
+model OrderItem {
+  id        String         @id @default(cuid())
+  orderId   String
+  order     Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product        @relation(fields: [productId], references: [id])
+  variantId String
+  variant   ProductVariant @relation(fields: [variantId], references: [id])
+  quantity  Int
+  price     Decimal        @db.Decimal(10, 2)
+  total     Decimal        @db.Decimal(10, 2)
+
+  @@map("order_items")
+}
+
+// ─── 15. coupon_usage ───────────────────────────────────────────────────────
+
+model CouponUsage {
+  id       String   @id @default(cuid())
+  couponId String
+  coupon   Coupon   @relation(fields: [couponId], references: [id])
+  userId   String
+  orderId  String   @unique
+  order    Order    @relation(fields: [orderId], references: [id])
+  usedAt   DateTime @default(now())
+
+  @@unique([userId, couponId])
+  @@map("coupon_usage")
+}
+
+// ─── 16. checkout_sessions ─────────────────────────────────────────────────
+
+model CheckoutSession {
+  id              String   @id @default(cuid())
+  userId          String
+  razorpayOrderId String   @unique
+  cartSnapshot    Json
+  addressSnapshot Json
+  couponId        String?
+  couponCode      String?
+  subtotal        Decimal  @db.Decimal(10, 2)
+  discount        Decimal  @default(0) @db.Decimal(10, 2)
+  shippingCharge  Decimal  @default(0) @db.Decimal(10, 2)
+  total           Decimal  @db.Decimal(10, 2)
+  expiresAt       DateTime
+  createdAt       DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("checkout_sessions")
+}
+
+// ─── 17. banners ────────────────────────────────────────────────────────────
+
+model Banner {
+  id             String     @id @default(cuid())
+  title          String?
+  subtitle       String?
+  badge          String?
+  ctaText        String?
+  type           BannerType @default(HERO)
+  imageUrl       String
+  mobileImageUrl String?
+  linkUrl        String?
+  isActive       Boolean    @default(true)
+  sortOrder      Int        @default(0)
+  startsAt       DateTime?
+  expiresAt      DateTime?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@index([isActive, sortOrder])
+  @@map("banners")
+}
+
+// ─── 17. cms_pages ──────────────────────────────────────────────────────────
+
+model CmsPage {
+  id              String   @id @default(cuid())
+  title           String
+  slug            String   @unique
+  content         String
+  seoTitle        String?
+  metaDescription String?
+  canonicalUrl    String?
+  isPublished     Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("cms_pages")
+}
+
+// ─── 18. seo_redirects ──────────────────────────────────────────────────────
+
+model SeoRedirect {
+  id         String   @id @default(cuid())
+  fromPath   String   @unique
+  toPath     String
+  statusCode Int      @default(301)
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+
+  @@map("seo_redirects")
+}
+
+// ─── 19. settings ───────────────────────────────────────────────────────────
+
+model Setting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("settings")
+}
+
+// ─── 20. audit_logs ─────────────────────────────────────────────────────────
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id])
+  action     String
+  entityType String
+  entityId   String
+  changes    Json?
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+  @@index([entityType])
+  @@map("audit_logs")
+}
+
+// ─── 21. contact_submissions ────────────────────────────────────────────────
+
+model ContactSubmission {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("contact_submissions")
+}
+
+// ─── 22. email_log ──────────────────────────────────────────────────────────
+
+// ─── homepage_sections ─────────────────────────────────────────────────────
+
+model HomepageSection {
+  id           String   @id @default(cuid())
+  title        String
+  slug         String   @unique
+  displayOrder Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  items HomepageCategoryItem[]
+
+  @@map("homepage_sections")
+}
+
+model HomepageCategoryItem {
+  id           String          @id @default(cuid())
+  sectionId    String
+  section      HomepageSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  categoryId   String
+  category     Category        @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  displayOrder Int             @default(0)
+  isActive     Boolean         @default(true)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  products HomepageCategoryProduct[]
+
+  @@unique([sectionId, categoryId])
+  @@index([sectionId])
+  @@map("homepage_category_items")
+}
+
+model HomepageCategoryProduct {
+  id           String               @id @default(cuid())
+  itemId       String
+  item         HomepageCategoryItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  productId    String
+  product      Product              @relation(fields: [productId], references: [id], onDelete: Cascade)
+  displayOrder Int                  @default(0)
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+
+  @@unique([itemId, productId])
+  @@index([itemId])
+  @@map("homepage_category_products")
+}
+
+model EmailLog {
+  id           String      @id @default(cuid())
+  to           String
+  subject      String
+  template     String
+  status       EmailStatus
+  errorMessage String?
+  sentAt       DateTime    @default(now())
+
+  @@map("email_log")
+}

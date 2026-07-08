@@ -1,0 +1,82 @@
+{
+  "audit_logs": [],
+  "email_log": [],
+  "contact_submissions": [],
+  "coupon_usage": [],
+  "order_items": [],
+  "orders": [],
+  "checkout_sessions": [],
+  "cart_items": [],
+  "carts": [],
+  "wishlists": [],
+  "reviews": [],
+  "addresses": [],
+  "product_images": [],
+  "product_variants": [],
+  "products": [],
+  "banners": [],
+  "categories": [],
+  "coupons": [],
+  "cms_pages": [],
+  "seo_redirects": [],
+  "homepage_category_products": [],
+  "homepage_category_items": [],
+  "homepage_sections": [],
+  "settings": [],
+  "users": [
+    {
+      "id": "cmr55i3rs0005wc8odqmcg0qu",
+      "email": "admin@rihlafashions.com",
+      "name": "Administrator",
+      "password": "$2b$12$WGb1qzjD4vgi0pDrmMksy..k.EYpxBypiETQtcwqG8R.ZtQvuHySm",
+      "roleId": "cmqc79fa10001wcdowg6rhosk",
+      "phone": null,
+      "avatar": null,
+      "isActive": true,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpiry": null,
+      "refreshTokenHash": null,
+      "createdAt": "2026-07-03T16:31:46.840Z",
+      "updatedAt": "2026-07-03T16:31:46.840Z",
+      "googleId": null,
+      "emailVerified": true,
+      "firstName": null,
+      "lastLoginAt": null,
+      "lastLoginIp": null,
+      "lastLoginProvider": null,
+      "lastLoginUserAgent": null,
+      "lastName": null,
+      "locale": null,
+      "provider": "LOCAL",
+      "timeZone": null
+    }
+  ],
+  "roles": [
+    {
+      "id": "cmqc79ep90000wcdo7z6rdsob",
+      "name": "CUSTOMER",
+      "createdAt": "2026-06-13T10:15:41.226Z",
+      "updatedAt": "2026-06-13T10:15:41.226Z"
+    },
+    {
+      "id": "cmqc79fa10001wcdowg6rhosk",
+      "name": "ADMIN",
+      "createdAt": "2026-06-13T10:15:41.978Z",
+      "updatedAt": "2026-06-13T10:15:41.978Z"
+    },
+    {
+      "id": "cmqc79fj20002wcdog8dwv7cj",
+      "name": "MANAGER",
+      "createdAt": "2026-06-13T10:15:42.302Z",
+      "updatedAt": "2026-06-13T10:15:42.302Z"
+    },
+    {
+      "id": "cmqc79fss0003wcdon4ct5a1e",
+      "name": "VIEWER",
+      "createdAt": "2026-06-13T10:15:42.652Z",
+      "updatedAt": "2026-06-13T10:15:42.652Z"
+    }
+  ]
+}

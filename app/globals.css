@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── Rihla Fashion Brand Color: #B85C46 → HSL(12, 45%, 50%) ── */
+
+    /* ── Shadcn UI required tokens ── */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+
+    /* Primary brand color - #B85C46 */
+    --primary: 12 45% 50%;
+    --primary-foreground: 0 0% 98%;
+
+    /* Secondary - #111111 */
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 7%;
+
+    /* Muted - #6B7280 */
+    --muted: 34 39% 95%;
+    --muted-foreground: 220 9% 46%;
+
+    /* Accent - soft warm tone */
+    --accent: 12 45% 95%;
+    --accent-foreground: 12 45% 30%;
+
+    /* Destructive - error state */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Border - #EAEAEA */
+    --border: 0 0% 92%;
+    --input: 0 0% 92%;
+    --ring: 12 45% 50%;
+
+    /* Border radius - minimal rounded corners */
+    --radius: 0.25rem;
+
+    /* ── Rihla Fashion Brand Palette (#B85C46 based) ── */
+    --brand-50: 12 45% 97%;
+    --brand-100: 12 45% 93%;
+    --brand-200: 12 45% 83%;
+    --brand-300: 12 45% 70%;
+    --brand-400: 12 45% 58%;
+    --brand-500: 12 45% 50%;
+    --brand-600: 12 45% 42%;
+    --brand-700: 12 45% 34%;
+    --brand-800: 12 45% 26%;
+    --brand-900: 12 45% 18%;
+
+    /* ── Soft Background - #F8F4EF ── */
+    --soft-bg: 34 39% 95%;
+
+    /* ── Semantic Tokens ── */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 98%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 7%;
+    --error: 0 84% 60%;
+    --error-foreground: 0 0% 98%;
+    --info: 217 91% 60%;
+    --info-foreground: 0 0% 98%;
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 12 45% 55%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 0 0% 90%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 56%;
+    --accent: 12 45% 16%;
+    --accent-foreground: 0 0% 90%;
+    --destructive: 0 84% 65%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 12 45% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .bg-soft {
+    background-color: hsl(var(--soft-bg));
+  }
+  .text-soft {
+    color: hsl(var(--soft-bg));
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}

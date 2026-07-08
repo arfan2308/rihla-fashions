@@ -1,0 +1,1347 @@
+{
+  "audit_logs": [
+    {
+      "id": "cmqwb3py1002kwcc0i6xa5v2o",
+      "userId": null,
+      "action": "PAYMENT_CONFIRMED",
+      "entityType": "Order",
+      "entityId": "cmqwb3pck002gwcc0tq7zc0nz",
+      "changes": {
+        "orderNumber": "ETH-20260627-0001",
+        "razorpayOrderId": "order_TEST_1782561515522",
+        "razorpayPaymentId": "pay_TEST_1782561515725"
+      },
+      "ipAddress": null,
+      "userAgent": null,
+      "createdAt": "2026-06-27T11:58:37.848Z"
+    },
+    {
+      "id": "cmr0wgct2000dwcccbpp2nzb6",
+      "userId": null,
+      "action": "PAYMENT_CONFIRMED",
+      "entityType": "Order",
+      "entityId": "cmr0wgced000awcccms8o7g26",
+      "changes": {
+        "orderNumber": "ETH-20260630-0001",
+        "razorpayOrderId": "order_TEST_1782839242095",
+        "razorpayPaymentId": "pay_TEST_1782839242246"
+      },
+      "ipAddress": null,
+      "userAgent": null,
+      "createdAt": "2026-06-30T17:07:23.990Z"
+    },
+    {
+      "id": "cmr0x6qdx000owccckhxs0bo7",
+      "userId": null,
+      "action": "PAYMENT_CONFIRMED",
+      "entityType": "Order",
+      "entityId": "cmr0x6puo000lwcccx0ibrv93",
+      "changes": {
+        "orderNumber": "ETH-20260630-0002",
+        "razorpayOrderId": "order_TEST_1782840472670",
+        "razorpayPaymentId": "pay_TEST_1782840472822"
+      },
+      "ipAddress": null,
+      "userAgent": null,
+      "createdAt": "2026-06-30T17:27:54.645Z"
+    },
+    {
+      "id": "cmr28z78e0001wcngocujxc2j",
+      "userId": "cmqw9g0il0005wcq0br00z425",
+      "action": "ORDER_STATUS_UPDATED",
+      "entityType": "Order",
+      "entityId": "cmr0x6puo000lwcccx0ibrv93",
+      "changes": {
+        "to": "PROCESSING",
+        "from": "CONFIRMED",
+        "trackingNumber": null
+      },
+      "ipAddress": null,
+      "userAgent": null,
+      "createdAt": "2026-07-01T15:45:44.797Z"
+    },
+    {
+      "id": "cmr4l9k2m0007wcz8qza1t1x3",
+      "userId": null,
+      "action": "PAYMENT_CONFIRMED",
+      "entityType": "Order",
+      "entityId": "cmr4l9jme0004wcz8vsz3zytr",
+      "changes": {
+        "orderNumber": "ETH-20260703-0001",
+        "razorpayOrderId": "order_TEST_1783062313677",
+        "razorpayPaymentId": "pay_TEST_1783062313820"
+      },
+      "ipAddress": null,
+      "userAgent": null,
+      "createdAt": "2026-07-03T07:05:15.742Z"
+    },
+    {
+      "id": "cmr4lxz93000gwcz8o2g6nxke",
+      "userId": null,
+      "action": "PAYMENT_CONFIRMED",
+      "entityType": "Order",
+      "entityId": "cmr4lxytc000dwcz84vhbep66",
+      "changes": {
+        "orderNumber": "ETH-20260703-0002",
+        "razorpayOrderId": "order_TEST_1783063453552",
+        "razorpayPaymentId": "pay_TEST_1783063453687"
+      },
+      "ipAddress": null,
+      "userAgent": null,
+      "createdAt": "2026-07-03T07:24:15.159Z"
+    },
+    {
+      "id": "cmr4lzxww000pwcz8drhvm6e5",
+      "userId": null,
+      "action": "PAYMENT_CONFIRMED",
+      "entityType": "Order",
+      "entityId": "cmr4lzxio000mwcz8drqtid2q",
+      "changes": {
+        "orderNumber": "ETH-20260703-0003",
+        "razorpayOrderId": "order_TEST_1783063545162",
+        "razorpayPaymentId": "pay_TEST_1783063545309"
+      },
+      "ipAddress": null,
+      "userAgent": null,
+      "createdAt": "2026-07-03T07:25:46.737Z"
+    }
+  ],
+  "email_log": [
+    {
+      "id": "cmqwb3rwv002lwcc0k98kycz7",
+      "to": "test1@gmail.com",
+      "subject": "Order Confirmed — ETH-20260627-0001",
+      "template": "OrderConfirmation",
+      "status": "FAILED",
+      "errorMessage": "API key is invalid",
+      "sentAt": "2026-06-27T11:58:40.400Z"
+    },
+    {
+      "id": "cmr0wgex6000ewcccmxbxqsma",
+      "to": "dalim@gmail.com",
+      "subject": "Order Confirmed — ETH-20260630-0001",
+      "template": "OrderConfirmation",
+      "status": "FAILED",
+      "errorMessage": "API key is invalid",
+      "sentAt": "2026-06-30T17:07:26.730Z"
+    },
+    {
+      "id": "cmr0x6rqm000pwccci3axydpy",
+      "to": "dalim@gmail.com",
+      "subject": "Order Confirmed — ETH-20260630-0002",
+      "template": "OrderConfirmation",
+      "status": "FAILED",
+      "errorMessage": "API key is invalid",
+      "sentAt": "2026-06-30T17:27:56.398Z"
+    },
+    {
+      "id": "cmr28z7t80002wcng6wj29kri",
+      "to": "dalim@gmail.com",
+      "subject": "Order ETH-20260630-0002 — Being Processed",
+      "template": "OrderStatus",
+      "status": "FAILED",
+      "errorMessage": "API key is invalid",
+      "sentAt": "2026-07-01T15:45:45.549Z"
+    },
+    {
+      "id": "cmr4l9l8j0008wcz8dpjifnez",
+      "to": "dalim@gmail.com",
+      "subject": "Order Confirmed — ETH-20260703-0001",
+      "template": "OrderConfirmation",
+      "status": "FAILED",
+      "errorMessage": "API key is invalid",
+      "sentAt": "2026-07-03T07:05:17.252Z"
+    },
+    {
+      "id": "cmr4ly0da000hwcz8i71bxsgt",
+      "to": "dalim@gmail.com",
+      "subject": "Order Confirmed — ETH-20260703-0002",
+      "template": "OrderConfirmation",
+      "status": "FAILED",
+      "errorMessage": "API key is invalid",
+      "sentAt": "2026-07-03T07:24:16.607Z"
+    },
+    {
+      "id": "cmr4lzz2k000qwcz8vpxy0fqj",
+      "to": "dalim@gmail.com",
+      "subject": "Order Confirmed — ETH-20260703-0003",
+      "template": "OrderConfirmation",
+      "status": "FAILED",
+      "errorMessage": "API key is invalid",
+      "sentAt": "2026-07-03T07:25:48.236Z"
+    }
+  ],
+  "contact_submissions": [],
+  "coupon_usage": [],
+  "order_items": [
+    {
+      "id": "cmqwb3pck002iwcc0onlrircp",
+      "orderId": "cmqwb3pck002gwcc0tq7zc0nz",
+      "productId": "cmqwa3ngm0010wcc0b8kc8dcg",
+      "variantId": "cmqwac4f5001uwcc0o1ean7lc",
+      "quantity": 1,
+      "price": "6000",
+      "total": "6000"
+    },
+    {
+      "id": "cmqwb3pck002jwcc00mi4sz0q",
+      "orderId": "cmqwb3pck002gwcc0tq7zc0nz",
+      "productId": "cmqw9y9oe000kwcc0snti4agx",
+      "variantId": "cmqwaa1bb001owcc0ednzkbnm",
+      "quantity": 1,
+      "price": "5000",
+      "total": "5000"
+    },
+    {
+      "id": "cmr0wgced000cwccch84jej83",
+      "orderId": "cmr0wgced000awcccms8o7g26",
+      "productId": "cmqwa3ngm0010wcc0b8kc8dcg",
+      "variantId": "cmqwac464001qwcc05wztkuvm",
+      "quantity": 1,
+      "price": "6000",
+      "total": "6000"
+    },
+    {
+      "id": "cmr0x6puq000nwccc3ww9e3jb",
+      "orderId": "cmr0x6puo000lwcccx0ibrv93",
+      "productId": "cmqwa3ngm0010wcc0b8kc8dcg",
+      "variantId": "cmqwac4cc001swcc0qnoql4be",
+      "quantity": 1,
+      "price": "6000",
+      "total": "6000"
+    },
+    {
+      "id": "cmr4l9jme0006wcz8putiqclw",
+      "orderId": "cmr4l9jme0004wcz8vsz3zytr",
+      "productId": "cmqwa3ngm0010wcc0b8kc8dcg",
+      "variantId": "cmqwac4f5001uwcc0o1ean7lc",
+      "quantity": 1,
+      "price": "6000",
+      "total": "6000"
+    },
+    {
+      "id": "cmr4lxytc000fwcz81zt4ughj",
+      "orderId": "cmr4lxytc000dwcz84vhbep66",
+      "productId": "cmqwa5vjy0018wcc0o2dd7v6g",
+      "variantId": "cmqwad47w0020wcc04uvbdtjr",
+      "quantity": 1,
+      "price": "9000",
+      "total": "9000"
+    },
+    {
+      "id": "cmr4lzxio000owcz8omomb29v",
+      "orderId": "cmr4lzxio000mwcz8drqtid2q",
+      "productId": "cmqw9y9oe000kwcc0snti4agx",
+      "variantId": "cmqwaa17d001kwcc0i9lx70gv",
+      "quantity": 1,
+      "price": "5000",
+      "total": "5000"
+    }
+  ],
+  "orders": [
+    {
+      "id": "cmqwb3pck002gwcc0tq7zc0nz",
+      "orderNumber": "ETH-20260627-0001",
+      "userId": "cmqwayxls0024wcc016adq2ao",
+      "status": "CONFIRMED",
+      "addressSnapshot": {
+        "city": "mumbai",
+        "name": "Test User 1",
+        "label": "Test 1",
+        "line1": "test no 1,testing road,mumbai",
+        "line2": null,
+        "phone": "9892247402",
+        "state": "Maharashtra",
+        "country": "India",
+        "pincode": "123456"
+      },
+      "subtotal": "11000",
+      "discount": "0",
+      "shippingCharge": "0",
+      "total": "11000",
+      "couponId": null,
+      "razorpayOrderId": "order_TEST_1782561515522",
+      "razorpayPaymentId": "pay_TEST_1782561515725",
+      "notes": null,
+      "createdAt": "2026-06-27T11:58:37.077Z",
+      "updatedAt": "2026-06-27T11:58:37.077Z",
+      "razorpaySignature": "TEST_SIGNATURE",
+      "trackingNumber": null
+    },
+    {
+      "id": "cmr0wgced000awcccms8o7g26",
+      "orderNumber": "ETH-20260630-0001",
+      "userId": "cmr0wf8ia0001wccc52a7ar24",
+      "status": "CONFIRMED",
+      "addressSnapshot": {
+        "city": "mumbai",
+        "name": "Dalim",
+        "label": "testing,mumbai",
+        "line1": "test no 1,testing road,mumbai",
+        "line2": null,
+        "phone": "9892247402",
+        "state": "Maharashtra",
+        "country": "India",
+        "pincode": "400089"
+      },
+      "subtotal": "6000",
+      "discount": "0",
+      "shippingCharge": "0",
+      "total": "6000",
+      "couponId": null,
+      "razorpayOrderId": "order_TEST_1782839242095",
+      "razorpayPaymentId": "pay_TEST_1782839242246",
+      "notes": null,
+      "createdAt": "2026-06-30T17:07:23.461Z",
+      "updatedAt": "2026-06-30T17:07:23.461Z",
+      "razorpaySignature": "TEST_SIGNATURE",
+      "trackingNumber": null
+    },
+    {
+      "id": "cmr0x6puo000lwcccx0ibrv93",
+      "orderNumber": "ETH-20260630-0002",
+      "userId": "cmr0wf8ia0001wccc52a7ar24",
+      "status": "PROCESSING",
+      "addressSnapshot": {
+        "city": "mumbai",
+        "name": "Dalim",
+        "label": "testing,mumbai",
+        "line1": "test no 1,testing road,mumbai",
+        "line2": null,
+        "phone": "9892247402",
+        "state": "Maharashtra",
+        "country": "India",
+        "pincode": "400089"
+      },
+      "subtotal": "6000",
+      "discount": "0",
+      "shippingCharge": "0",
+      "total": "6000",
+      "couponId": null,
+      "razorpayOrderId": "order_TEST_1782840472670",
+      "razorpayPaymentId": "pay_TEST_1782840472822",
+      "notes": null,
+      "createdAt": "2026-06-30T17:27:53.951Z",
+      "updatedAt": "2026-07-01T15:45:44.648Z",
+      "razorpaySignature": "TEST_SIGNATURE",
+      "trackingNumber": null
+    },
+    {
+      "id": "cmr4l9jme0004wcz8vsz3zytr",
+      "orderNumber": "ETH-20260703-0001",
+      "userId": "cmr0wf8ia0001wccc52a7ar24",
+      "status": "CONFIRMED",
+      "addressSnapshot": {
+        "city": "mumbai",
+        "name": "Dalim",
+        "label": "testing,mumbai",
+        "line1": "test no 1,testing road,mumbai",
+        "line2": null,
+        "phone": "9892247402",
+        "state": "Maharashtra",
+        "country": "India",
+        "pincode": "400089"
+      },
+      "subtotal": "6000",
+      "discount": "0",
+      "shippingCharge": "0",
+      "total": "6000",
+      "couponId": null,
+      "razorpayOrderId": "order_TEST_1783062313677",
+      "razorpayPaymentId": "pay_TEST_1783062313820",
+      "notes": null,
+      "createdAt": "2026-07-03T07:05:15.158Z",
+      "updatedAt": "2026-07-03T07:05:15.158Z",
+      "razorpaySignature": "TEST_SIGNATURE",
+      "trackingNumber": null
+    },
+    {
+      "id": "cmr4lxytc000dwcz84vhbep66",
+      "orderNumber": "ETH-20260703-0002",
+      "userId": "cmr0wf8ia0001wccc52a7ar24",
+      "status": "CONFIRMED",
+      "addressSnapshot": {
+        "city": "mumbai",
+        "name": "Dalim",
+        "label": "testing,mumbai",
+        "line1": "test no 1,testing road,mumbai",
+        "line2": null,
+        "phone": "9892247402",
+        "state": "Maharashtra",
+        "country": "India",
+        "pincode": "400089"
+      },
+      "subtotal": "9000",
+      "discount": "0",
+      "shippingCharge": "0",
+      "total": "9000",
+      "couponId": null,
+      "razorpayOrderId": "order_TEST_1783063453552",
+      "razorpayPaymentId": "pay_TEST_1783063453687",
+      "notes": null,
+      "createdAt": "2026-07-03T07:24:14.592Z",
+      "updatedAt": "2026-07-03T07:24:14.592Z",
+      "razorpaySignature": "TEST_SIGNATURE",
+      "trackingNumber": null
+    },
+    {
+      "id": "cmr4lzxio000mwcz8drqtid2q",
+      "orderNumber": "ETH-20260703-0003",
+      "userId": "cmr0wf8ia0001wccc52a7ar24",
+      "status": "CONFIRMED",
+      "addressSnapshot": {
+        "city": "mumbai",
+        "name": "Dalim",
+        "label": "testing,mumbai",
+        "line1": "test no 1,testing road,mumbai",
+        "line2": null,
+        "phone": "9892247402",
+        "state": "Maharashtra",
+        "country": "India",
+        "pincode": "400089"
+      },
+      "subtotal": "5000",
+      "discount": "0",
+      "shippingCharge": "0",
+      "total": "5000",
+      "couponId": null,
+      "razorpayOrderId": "order_TEST_1783063545162",
+      "razorpayPaymentId": "pay_TEST_1783063545309",
+      "notes": null,
+      "createdAt": "2026-07-03T07:25:46.224Z",
+      "updatedAt": "2026-07-03T07:25:46.224Z",
+      "razorpaySignature": "TEST_SIGNATURE",
+      "trackingNumber": null
+    }
+  ],
+  "checkout_sessions": [],
+  "cart_items": [
+    {
+      "id": "cmr4m6xv0000swcz81bdx0uyr",
+      "cartId": "cmr0wfcuh0003wcccstiyip9z",
+      "productId": "cmqwa3ngm0010wcc0b8kc8dcg",
+      "variantId": "cmqwac464001qwcc05wztkuvm",
+      "quantity": 1,
+      "createdAt": "2026-07-03T07:31:13.258Z",
+      "updatedAt": "2026-07-03T07:31:13.258Z"
+    }
+  ],
+  "carts": [
+    {
+      "id": "cmqwaz2fw0026wcc0byxaxvir",
+      "userId": "cmqwayxls0024wcc016adq2ao",
+      "createdAt": "2026-06-27T11:55:00.765Z",
+      "updatedAt": "2026-06-27T11:55:00.765Z"
+    },
+    {
+      "id": "cmr0wfcuh0003wcccstiyip9z",
+      "userId": "cmr0wf8ia0001wccc52a7ar24",
+      "createdAt": "2026-06-30T17:06:37.384Z",
+      "updatedAt": "2026-06-30T17:06:37.384Z"
+    }
+  ],
+  "wishlists": [],
+  "reviews": [],
+  "addresses": [
+    {
+      "id": "cmqwb3erd002dwcc01t9uj85o",
+      "userId": "cmqwayxls0024wcc016adq2ao",
+      "label": "Test 1",
+      "name": "Test User 1",
+      "phone": "9892247402",
+      "line1": "test no 1,testing road,mumbai",
+      "line2": null,
+      "city": "mumbai",
+      "state": "Maharashtra",
+      "pincode": "123456",
+      "country": "India",
+      "isDefault": false,
+      "createdAt": "2026-06-27T11:58:23.353Z",
+      "updatedAt": "2026-06-27T11:58:23.353Z"
+    },
+    {
+      "id": "cmr0wg5fi0007wccc57lila97",
+      "userId": "cmr0wf8ia0001wccc52a7ar24",
+      "label": "testing,mumbai",
+      "name": "Dalim",
+      "phone": "9892247402",
+      "line1": "test no 1,testing road,mumbai",
+      "line2": null,
+      "city": "mumbai",
+      "state": "Maharashtra",
+      "pincode": "400089",
+      "country": "India",
+      "isDefault": false,
+      "createdAt": "2026-06-30T17:07:14.430Z",
+      "updatedAt": "2026-06-30T17:07:14.430Z"
+    }
+  ],
+  "product_images": [
+    {
+      "id": "cmqw9zxpq000swcc04vldzim1",
+      "productId": "cmqw9y9oe000kwcc0snti4agx",
+      "url": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782559660/ethniqo/products/nfodn0qzd9u1vtq3gtts.jpg",
+      "publicId": "ethniqo/products/nfodn0qzd9u1vtq3gtts",
+      "alt": "Dark Brown4",
+      "width": 600,
+      "height": 870,
+      "sortOrder": 0,
+      "isPrimary": false,
+      "createdAt": "2026-06-27T11:27:41.678Z"
+    },
+    {
+      "id": "cmqwa0bq6000wwcc0kn6po4ad",
+      "productId": "cmqw9y9oe000kwcc0snti4agx",
+      "url": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782559678/ethniqo/products/sdcbya4odf4fbenkkxlf.jpg",
+      "publicId": "ethniqo/products/sdcbya4odf4fbenkkxlf",
+      "alt": "Dark Brown2",
+      "width": 600,
+      "height": 870,
+      "sortOrder": 0,
+      "isPrimary": false,
+      "createdAt": "2026-06-27T11:27:59.839Z"
+    },
+    {
+      "id": "cmqw9zwjo000qwcc07jg67t9b",
+      "productId": "cmqw9y9oe000kwcc0snti4agx",
+      "url": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782559659/ethniqo/products/vrad3ixpf2fuczcm8p2o.jpg",
+      "publicId": "ethniqo/products/vrad3ixpf2fuczcm8p2o",
+      "alt": "Dark Brown3",
+      "width": 600,
+      "height": 870,
+      "sortOrder": 0,
+      "isPrimary": true,
+      "createdAt": "2026-06-27T11:27:40.164Z"
+    },
+    {
+      "id": "cmqwa2kdy000ywcc0w1srcl9y",
+      "productId": "cmqw9y9oe000kwcc0snti4agx",
+      "url": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782559783/ethniqo/products/nu33qjhk5ehxtnxkf5on.jpg",
+      "publicId": "ethniqo/products/nu33qjhk5ehxtnxkf5on",
+      "alt": "Dark Brown3",
+      "width": 600,
+      "height": 870,
+      "sortOrder": 0,
+      "isPrimary": false,
+      "createdAt": "2026-06-27T11:29:44.374Z"
+    },
+    {
+      "id": "cmqwa4kf80012wcc0t4n5fh1h",
+      "productId": "cmqwa3ngm0010wcc0b8kc8dcg",
+      "url": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782559876/ethniqo/products/n5uihndo1xjjjgvcphrt.jpg",
+      "publicId": "ethniqo/products/n5uihndo1xjjjgvcphrt",
+      "alt": "Sunset Pink1",
+      "width": 600,
+      "height": 870,
+      "sortOrder": 0,
+      "isPrimary": true,
+      "createdAt": "2026-06-27T11:31:17.732Z"
+    },
+    {
+      "id": "cmqwa4m3z0014wcc0f0d4knkw",
+      "productId": "cmqwa3ngm0010wcc0b8kc8dcg",
+      "url": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782559879/ethniqo/products/t4kdhnyjmvkbuub8w8wo.jpg",
+      "publicId": "ethniqo/products/t4kdhnyjmvkbuub8w8wo",
+      "alt": "Sunset Pink2",
+      "width": 600,
+      "height": 870,
+      "sortOrder": 0,
+      "isPrimary": false,
+      "createdAt": "2026-06-27T11:31:19.919Z"
+    },
+    {
+      "id": "cmqwa4q5t0016wcc09jlq692o",
+      "productId": "cmqwa3ngm0010wcc0b8kc8dcg",
+      "url": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782559884/ethniqo/products/lc566saikbwdt3bxutp9.jpg",
+      "publicId": "ethniqo/products/lc566saikbwdt3bxutp9",
+      "alt": "Sunset Pink3",
+      "width": 600,
+      "height": 870,
+      "sortOrder": 0,
+      "isPrimary": false,
+      "createdAt": "2026-06-27T11:31:25.169Z"
+    },
+    {
+      "id": "cmqwa7mnc001awcc06wyos342",
+      "productId": "cmqwa5vjy0018wcc0o2dd7v6g",
+      "url": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782560017/ethniqo/products/buhnouj7ojkdoxcge7pz.jpg",
+      "publicId": "ethniqo/products/buhnouj7ojkdoxcge7pz",
+      "alt": "Harshi Blue1",
+      "width": 600,
+      "height": 870,
+      "sortOrder": 0,
+      "isPrimary": true,
+      "createdAt": "2026-06-27T11:33:40.584Z"
+    },
+    {
+      "id": "cmqwa7o30001cwcc08thixlmn",
+      "productId": "cmqwa5vjy0018wcc0o2dd7v6g",
+      "url": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782560021/ethniqo/products/pp4samyoxvi3dsdjljkj.jpg",
+      "publicId": "ethniqo/products/pp4samyoxvi3dsdjljkj",
+      "alt": "Harshi Blue2",
+      "width": 600,
+      "height": 870,
+      "sortOrder": 0,
+      "isPrimary": false,
+      "createdAt": "2026-06-27T11:33:42.444Z"
+    },
+    {
+      "id": "cmqwa7q5m001ewcc03h45wwrk",
+      "productId": "cmqwa5vjy0018wcc0o2dd7v6g",
+      "url": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782560024/ethniqo/products/g9kurknd7pvzaxwf8jym.jpg",
+      "publicId": "ethniqo/products/g9kurknd7pvzaxwf8jym",
+      "alt": "Harshi Blue3",
+      "width": 600,
+      "height": 870,
+      "sortOrder": 0,
+      "isPrimary": false,
+      "createdAt": "2026-06-27T11:33:45.131Z"
+    }
+  ],
+  "product_variants": [
+    {
+      "id": "cmqwaa0zw001gwcc0dqpsvvir",
+      "productId": "cmqw9y9oe000kwcc0snti4agx",
+      "sku": "AMABRODA-XS-QYU3",
+      "attributes": {
+        "Size": "XS"
+      },
+      "price": "6000",
+      "salePrice": null,
+      "stockQuantity": 50,
+      "reservedQuantity": 0,
+      "lowStockThreshold": 5,
+      "reservedUntil": null,
+      "lastUpdatedBy": null,
+      "isActive": true,
+      "createdAt": "2026-06-27T11:35:32.491Z",
+      "updatedAt": "2026-06-27T11:35:32.491Z",
+      "initialStock": 0
+    },
+    {
+      "id": "cmqwaa15d001iwcc0qz5g55gn",
+      "productId": "cmqw9y9oe000kwcc0snti4agx",
+      "sku": "AMABRODA-S-91C2",
+      "attributes": {
+        "Size": "S"
+      },
+      "price": "6000",
+      "salePrice": null,
+      "stockQuantity": 40,
+      "reservedQuantity": 0,
+      "lowStockThreshold": 5,
+      "reservedUntil": null,
+      "lastUpdatedBy": null,
+      "isActive": true,
+      "createdAt": "2026-06-27T11:35:32.690Z",
+      "updatedAt": "2026-06-27T11:35:32.690Z",
+      "initialStock": 0
+    },
+    {
+      "id": "cmqwaa19d001mwcc098bv3mtn",
+      "productId": "cmqw9y9oe000kwcc0snti4agx",
+      "sku": "AMABRODA-L-WIMY",
+      "attributes": {
+        "Size": "L"
+      },
+      "price": "6000",
+      "salePrice": null,
+      "stockQuantity": 70,
+      "reservedQuantity": 0,
+      "lowStockThreshold": 5,
+      "reservedUntil": null,
+      "lastUpdatedBy": null,
+      "isActive": true,
+      "createdAt": "2026-06-27T11:35:32.833Z",
+      "updatedAt": "2026-06-27T11:35:32.833Z",
+      "initialStock": 0
+    },
+    {
+      "id": "cmqwac4hd001wwcc03ogvu966",
+      "productId": "cmqwa3ngm0010wcc0b8kc8dcg",
+      "sku": "RAISUNPI-L-5TSD",
+      "attributes": {
+        "Size": "L"
+      },
+      "price": "8000",
+      "salePrice": null,
+      "stockQuantity": 10,
+      "reservedQuantity": 0,
+      "lowStockThreshold": 5,
+      "reservedUntil": null,
+      "lastUpdatedBy": null,
+      "isActive": true,
+      "createdAt": "2026-06-27T11:37:10.322Z",
+      "updatedAt": "2026-06-27T11:37:10.322Z",
+      "initialStock": 0
+    },
+    {
+      "id": "cmqwac4ji001ywcc0czwy7u16",
+      "productId": "cmqwa3ngm0010wcc0b8kc8dcg",
+      "sku": "RAISUNPI-XL-Y34B",
+      "attributes": {
+        "Size": "XL"
+      },
+      "price": "8000",
+      "salePrice": null,
+      "stockQuantity": 6,
+      "reservedQuantity": 0,
+      "lowStockThreshold": 5,
+      "reservedUntil": null,
+      "lastUpdatedBy": null,
+      "isActive": true,
+      "createdAt": "2026-06-27T11:37:10.399Z",
+      "updatedAt": "2026-06-27T11:37:10.399Z",
+      "initialStock": 0
+    },
+    {
+      "id": "cmqwadqfo0022wcc0zdjj9zor",
+      "productId": "cmqwa5vjy0018wcc0o2dd7v6g",
+      "sku": "HARBLUDA-L-6F8E",
+      "attributes": {
+        "Size": "L"
+      },
+      "price": "9000",
+      "salePrice": null,
+      "stockQuantity": 20,
+      "reservedQuantity": 0,
+      "lowStockThreshold": 5,
+      "reservedUntil": null,
+      "lastUpdatedBy": null,
+      "isActive": true,
+      "createdAt": "2026-06-27T11:38:25.428Z",
+      "updatedAt": "2026-06-27T11:38:25.428Z",
+      "initialStock": 0
+    },
+    {
+      "id": "cmqwaa1bb001owcc0ednzkbnm",
+      "productId": "cmqw9y9oe000kwcc0snti4agx",
+      "sku": "AMABRODA-XL-ZQJV",
+      "attributes": {
+        "Size": "XL"
+      },
+      "price": "6000",
+      "salePrice": null,
+      "stockQuantity": 1,
+      "reservedQuantity": 0,
+      "lowStockThreshold": 1,
+      "reservedUntil": null,
+      "lastUpdatedBy": null,
+      "isActive": true,
+      "createdAt": "2026-06-27T11:35:32.904Z",
+      "updatedAt": "2026-06-27T11:58:37.765Z",
+      "initialStock": 0
+    },
+    {
+      "id": "cmqwac4cc001swcc0qnoql4be",
+      "productId": "cmqwa3ngm0010wcc0b8kc8dcg",
+      "sku": "RAISUNPI-S-FA66",
+      "attributes": {
+        "Size": "S"
+      },
+      "price": "8000",
+      "salePrice": null,
+      "stockQuantity": 49,
+      "reservedQuantity": 0,
+      "lowStockThreshold": 5,
+      "reservedUntil": null,
+      "lastUpdatedBy": null,
+      "isActive": true,
+      "createdAt": "2026-06-27T11:37:10.140Z",
+      "updatedAt": "2026-06-30T17:27:54.484Z",
+      "initialStock": 0
+    },
+    {
+      "id": "cmqwac4f5001uwcc0o1ean7lc",
+      "productId": "cmqwa3ngm0010wcc0b8kc8dcg",
+      "sku": "RAISUNPI-M-RNAF",
+      "attributes": {
+        "Size": "M"
+      },
+      "price": "8000",
+      "salePrice": null,
+      "stockQuantity": 18,
+      "reservedQuantity": 0,
+      "lowStockThreshold": 5,
+      "reservedUntil": null,
+      "lastUpdatedBy": null,
+      "isActive": true,
+      "createdAt": "2026-06-27T11:37:10.242Z",
+      "updatedAt": "2026-07-03T07:05:15.593Z",
+      "initialStock": 0
+    },
+    {
+      "id": "cmqwad47w0020wcc04uvbdtjr",
+      "productId": "cmqwa5vjy0018wcc0o2dd7v6g",
+      "sku": "HARBLUDA-XL-J4XP",
+      "attributes": {
+        "Size": "XL"
+      },
+      "price": "9000",
+      "salePrice": null,
+      "stockQuantity": 29,
+      "reservedQuantity": 0,
+      "lowStockThreshold": 5,
+      "reservedUntil": null,
+      "lastUpdatedBy": null,
+      "isActive": true,
+      "createdAt": "2026-06-27T11:37:56.636Z",
+      "updatedAt": "2026-07-03T07:24:15.016Z",
+      "initialStock": 0
+    },
+    {
+      "id": "cmqwaa17d001kwcc0i9lx70gv",
+      "productId": "cmqw9y9oe000kwcc0snti4agx",
+      "sku": "AMABRODA-M-ILC3",
+      "attributes": {
+        "Size": "M"
+      },
+      "price": "6000",
+      "salePrice": null,
+      "stockQuantity": 59,
+      "reservedQuantity": 0,
+      "lowStockThreshold": 5,
+      "reservedUntil": null,
+      "lastUpdatedBy": null,
+      "isActive": true,
+      "createdAt": "2026-06-27T11:35:32.762Z",
+      "updatedAt": "2026-07-03T07:25:46.604Z",
+      "initialStock": 0
+    },
+    {
+      "id": "cmqwac464001qwcc05wztkuvm",
+      "productId": "cmqwa3ngm0010wcc0b8kc8dcg",
+      "sku": "RAISUNPI-XS-57RI",
+      "attributes": {
+        "Size": "XS"
+      },
+      "price": "8000",
+      "salePrice": null,
+      "stockQuantity": 39,
+      "reservedQuantity": 1,
+      "lowStockThreshold": 5,
+      "reservedUntil": "2026-07-03T08:01:27.526Z",
+      "lastUpdatedBy": null,
+      "isActive": true,
+      "createdAt": "2026-06-27T11:37:09.916Z",
+      "updatedAt": "2026-07-03T07:31:27.956Z",
+      "initialStock": 0
+    }
+  ],
+  "products": [
+    {
+      "id": "cmqw9y9oe000kwcc0snti4agx",
+      "name": "Amairaa Brown Dabu Slub Cotton A Line Kurta",
+      "slug": "amairaa-brown-dabu-slub-cotton-a-line-kurta",
+      "description": "Dark Brown Dabu Handblock Printed Slub Cotton A Line Kurta.\n\nModel height is 5'3\" and is wearing a size M.",
+      "categoryId": "cmqw9kovj0001wcc0fkkvyegi",
+      "price": "7000",
+      "salePrice": "5000",
+      "status": "ACTIVE",
+      "isFeatured": true,
+      "isNewArrival": false,
+      "isBestSeller": false,
+      "tags": [],
+      "seoTitle": null,
+      "metaDescription": null,
+      "canonicalUrl": null,
+      "createdAt": "2026-06-27T11:26:23.869Z",
+      "updatedAt": "2026-06-27T11:35:32.138Z"
+    },
+    {
+      "id": "cmqwa3ngm0010wcc0b8kc8dcg",
+      "name": "Raila Sunset Pink Printed Cotton Straight Kurta",
+      "slug": "raila-sunset-pink-printed-cotton-straight-kurta",
+      "description": "Sunset Pink Printed Cotton Straight Kurta.\n\nModel height is 5'3\" and is wearing a size M.",
+      "categoryId": "cmqw9kovj0001wcc0fkkvyegi",
+      "price": "8000",
+      "salePrice": "6000",
+      "status": "ACTIVE",
+      "isFeatured": false,
+      "isNewArrival": true,
+      "isBestSeller": false,
+      "tags": [],
+      "seoTitle": null,
+      "metaDescription": null,
+      "canonicalUrl": null,
+      "createdAt": "2026-06-27T11:30:35.015Z",
+      "updatedAt": "2026-06-27T11:37:09.620Z"
+    },
+    {
+      "id": "cmqwa5vjy0018wcc0o2dd7v6g",
+      "name": "Harshi Blue Dabu Slub Cotton Straight Co-Ord Set",
+      "slug": "harshi-blue-dabu-slub-cotton-straight-co-ord-set",
+      "description": "Sunset Pink Printed Cotton Straight Kurta.\n\nModel height is 5'3\" and is wearing a size M.",
+      "categoryId": "cmqw9lutu0003wcc0imos325v",
+      "price": "10000",
+      "salePrice": "9000",
+      "status": "ACTIVE",
+      "isFeatured": false,
+      "isNewArrival": false,
+      "isBestSeller": true,
+      "tags": [],
+      "seoTitle": null,
+      "metaDescription": null,
+      "canonicalUrl": null,
+      "createdAt": "2026-06-27T11:32:18.814Z",
+      "updatedAt": "2026-06-27T11:38:25.006Z"
+    }
+  ],
+  "banners": [
+    {
+      "id": "cmqw9o1v90006wcc058trrcbu",
+      "title": null,
+      "type": "HERO",
+      "imageUrl": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782559104/ethniqo/banners/ikownrud5wbxwtiqtmbu.jpg",
+      "mobileImageUrl": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782559098/ethniqo/banners/pqeqhqlgbv0shh9il8ot.jpg",
+      "linkUrl": null,
+      "isActive": true,
+      "sortOrder": 0,
+      "startsAt": null,
+      "expiresAt": null,
+      "createdAt": "2026-06-27T11:18:27.189Z",
+      "updatedAt": "2026-06-27T11:19:58.669Z",
+      "badge": null,
+      "ctaText": null,
+      "subtitle": null
+    },
+    {
+      "id": "cmqw9phth0007wcc0p3v3yvrh",
+      "title": null,
+      "type": "HERO",
+      "imageUrl": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782559170/ethniqo/banners/jze4pcv9yfuuc6c7djgm.jpg",
+      "mobileImageUrl": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782559171/ethniqo/banners/h0raizxkco1hyappocmq.jpg",
+      "linkUrl": null,
+      "isActive": true,
+      "sortOrder": 1,
+      "startsAt": null,
+      "expiresAt": null,
+      "createdAt": "2026-06-27T11:19:34.517Z",
+      "updatedAt": "2026-06-27T11:19:58.669Z",
+      "badge": null,
+      "ctaText": null,
+      "subtitle": null
+    },
+    {
+      "id": "cmqw9pt890008wcc07wiutq9c",
+      "title": null,
+      "type": "HERO",
+      "imageUrl": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782559184/ethniqo/banners/yrveh8tmt61rdqrfd7fj.jpg",
+      "mobileImageUrl": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782559186/ethniqo/banners/mn2dtpweajhkzhcwiglz.jpg",
+      "linkUrl": null,
+      "isActive": true,
+      "sortOrder": 2,
+      "startsAt": null,
+      "expiresAt": null,
+      "createdAt": "2026-06-27T11:19:49.305Z",
+      "updatedAt": "2026-06-27T11:19:58.669Z",
+      "badge": null,
+      "ctaText": null,
+      "subtitle": null
+    }
+  ],
+  "categories": [
+    {
+      "id": "cmqw9kovj0001wcc0fkkvyegi",
+      "name": "Kurtas",
+      "slug": "kurtas",
+      "description": null,
+      "image": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782558941/ethniqo/categories/tyg80mvani10nertmkdf.jpg",
+      "parentId": null,
+      "sortOrder": 0,
+      "isActive": true,
+      "seoTitle": null,
+      "metaDescription": null,
+      "canonicalUrl": null,
+      "createdAt": "2026-06-27T11:15:50.381Z",
+      "updatedAt": "2026-06-27T11:15:50.381Z",
+      "imageAlt": null
+    },
+    {
+      "id": "cmqw9lutu0003wcc0imos325v",
+      "name": "Co-ord Sets",
+      "slug": "co-ord-sets",
+      "description": null,
+      "image": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782559001/ethniqo/categories/z5vzrrglaymn5c9hhzxl.jpg",
+      "parentId": null,
+      "sortOrder": 0,
+      "isActive": true,
+      "seoTitle": null,
+      "metaDescription": null,
+      "canonicalUrl": null,
+      "createdAt": "2026-06-27T11:16:44.754Z",
+      "updatedAt": "2026-06-27T11:16:44.754Z",
+      "imageAlt": null
+    },
+    {
+      "id": "cmqw9mliv0005wcc0eek2t5ct",
+      "name": "Dresses",
+      "slug": "dresses",
+      "description": null,
+      "image": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782559037/ethniqo/categories/wmk4pctzginziycqdmia.jpg",
+      "parentId": null,
+      "sortOrder": 0,
+      "isActive": true,
+      "seoTitle": null,
+      "metaDescription": null,
+      "canonicalUrl": null,
+      "createdAt": "2026-06-27T11:17:19.351Z",
+      "updatedAt": "2026-06-27T11:17:19.351Z",
+      "imageAlt": null
+    },
+    {
+      "id": "cmqw9rp13000awcc0hdpc5sgx",
+      "name": "Short Tops & Shirts",
+      "slug": "short-tops-shirts",
+      "description": null,
+      "image": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782559274/ethniqo/categories/qzswb8aetjdqggv2tabl.jpg",
+      "parentId": null,
+      "sortOrder": 0,
+      "isActive": true,
+      "seoTitle": null,
+      "metaDescription": null,
+      "canonicalUrl": null,
+      "createdAt": "2026-06-27T11:21:17.175Z",
+      "updatedAt": "2026-06-27T11:21:17.175Z",
+      "imageAlt": null
+    },
+    {
+      "id": "cmqw9shwc000cwcc08hfrd05q",
+      "name": "Sarees",
+      "slug": "sarees",
+      "description": null,
+      "image": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782559312/ethniqo/categories/pau7exuwuox3w9gyd3yn.jpg",
+      "parentId": null,
+      "sortOrder": 0,
+      "isActive": true,
+      "seoTitle": null,
+      "metaDescription": null,
+      "canonicalUrl": null,
+      "createdAt": "2026-06-27T11:21:54.588Z",
+      "updatedAt": "2026-06-27T11:21:54.588Z",
+      "imageAlt": null
+    },
+    {
+      "id": "cmqw9they000ewcc00o33udn7",
+      "name": "Dupattas",
+      "slug": "dupattas",
+      "description": null,
+      "image": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782559358/ethniqo/categories/jet3ieqilx4zkcygwnf4.jpg",
+      "parentId": null,
+      "sortOrder": 0,
+      "isActive": true,
+      "seoTitle": null,
+      "metaDescription": null,
+      "canonicalUrl": null,
+      "createdAt": "2026-06-27T11:22:40.619Z",
+      "updatedAt": "2026-06-27T11:22:40.619Z",
+      "imageAlt": null
+    },
+    {
+      "id": "cmqw9u3h1000gwcc0qfgtu2u4",
+      "name": "Bottom Wear",
+      "slug": "bottom-wear",
+      "description": null,
+      "image": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782559386/ethniqo/categories/jxmkaso1yjv2b5tlfrzc.jpg",
+      "parentId": null,
+      "sortOrder": 0,
+      "isActive": true,
+      "seoTitle": null,
+      "metaDescription": null,
+      "canonicalUrl": null,
+      "createdAt": "2026-06-27T11:23:09.205Z",
+      "updatedAt": "2026-06-27T11:23:09.205Z",
+      "imageAlt": null
+    },
+    {
+      "id": "cmqw9uski000iwcc0w079sk7o",
+      "name": "All in Clothing",
+      "slug": "all-in-clothing",
+      "description": null,
+      "image": "https://res.cloudinary.com/dv9ykxupr/image/upload/v1782559417/ethniqo/categories/sqk94yn2tzsx6jxnj95f.jpg",
+      "parentId": null,
+      "sortOrder": 3,
+      "isActive": true,
+      "seoTitle": null,
+      "metaDescription": null,
+      "canonicalUrl": null,
+      "createdAt": "2026-06-27T11:23:41.730Z",
+      "updatedAt": "2026-06-27T11:24:42.847Z",
+      "imageAlt": null
+    }
+  ],
+  "coupons": [
+    {
+      "id": "cmqwb1zc1002bwcc03iok5n6x",
+      "code": "NEW500",
+      "type": "FIXED",
+      "value": "500",
+      "minOrderAmount": "1000",
+      "maxDiscount": "500",
+      "usageLimit": null,
+      "usageCount": 0,
+      "isActive": true,
+      "startsAt": null,
+      "expiresAt": null,
+      "createdAt": "2026-06-27T11:57:16.704Z",
+      "updatedAt": "2026-06-27T11:57:16.704Z"
+    }
+  ],
+  "cms_pages": [],
+  "seo_redirects": [],
+  "homepage_category_products": [
+    {
+      "id": "cmqz1wy8g0004wc1s8c13f37l",
+      "itemId": "cmqz1t6jo0002wc1scbi1dx7z",
+      "productId": "cmqw9y9oe000kwcc0snti4agx",
+      "displayOrder": 0,
+      "createdAt": "2026-06-29T10:04:43.984Z",
+      "updatedAt": "2026-06-29T10:04:43.984Z"
+    },
+    {
+      "id": "cmqz1x2r90006wc1s2cf381yp",
+      "itemId": "cmqz1t6jo0002wc1scbi1dx7z",
+      "productId": "cmqwa3ngm0010wcc0b8kc8dcg",
+      "displayOrder": 1,
+      "createdAt": "2026-06-29T10:04:49.845Z",
+      "updatedAt": "2026-06-29T10:04:49.845Z"
+    },
+    {
+      "id": "cmqz1y0b5000cwc1sst7a0bbt",
+      "itemId": "cmqz1xu4g0008wc1sqmxwmcyn",
+      "productId": "cmqwa5vjy0018wcc0o2dd7v6g",
+      "displayOrder": 0,
+      "createdAt": "2026-06-29T10:05:33.330Z",
+      "updatedAt": "2026-06-29T10:05:33.330Z"
+    }
+  ],
+  "homepage_category_items": [
+    {
+      "id": "cmqz1t6jo0002wc1scbi1dx7z",
+      "sectionId": "cmqz1su8w0000wc1snf7sos4t",
+      "categoryId": "cmqw9kovj0001wcc0fkkvyegi",
+      "displayOrder": 0,
+      "isActive": true,
+      "createdAt": "2026-06-29T10:01:48.132Z",
+      "updatedAt": "2026-06-29T10:01:48.132Z"
+    },
+    {
+      "id": "cmqz1xu4g0008wc1sqmxwmcyn",
+      "sectionId": "cmqz1su8w0000wc1snf7sos4t",
+      "categoryId": "cmqw9lutu0003wcc0imos325v",
+      "displayOrder": 1,
+      "isActive": true,
+      "createdAt": "2026-06-29T10:05:25.312Z",
+      "updatedAt": "2026-06-29T10:05:25.312Z"
+    }
+  ],
+  "homepage_sections": [
+    {
+      "id": "cmqz1su8w0000wc1snf7sos4t",
+      "title": "Trending",
+      "slug": "trending",
+      "displayOrder": 0,
+      "isActive": true,
+      "createdAt": "2026-06-29T10:01:32.191Z",
+      "updatedAt": "2026-07-03T06:18:46.852Z"
+    }
+  ],
+  "settings": [
+    {
+      "id": "cmqc7a33g003jwcdo2jvl6i5o",
+      "key": "site_name",
+      "value": "ETHNIQO",
+      "createdAt": "2026-06-13T10:16:12.843Z",
+      "updatedAt": "2026-06-13T10:16:12.843Z"
+    },
+    {
+      "id": "cmqc7a3k8003kwcdoh6bembf0",
+      "key": "site_tagline",
+      "value": "Premium Ethnic Wear Online",
+      "createdAt": "2026-06-13T10:16:13.448Z",
+      "updatedAt": "2026-06-13T10:16:13.448Z"
+    },
+    {
+      "id": "cmqc7a40w003lwcdonzrjykln",
+      "key": "support_email",
+      "value": "support@ethniqo.com",
+      "createdAt": "2026-06-13T10:16:14.049Z",
+      "updatedAt": "2026-06-13T10:16:14.049Z"
+    },
+    {
+      "id": "cmqc7a4e9003mwcdo6546t5cv",
+      "key": "free_shipping_threshold",
+      "value": 999,
+      "createdAt": "2026-06-13T10:16:14.529Z",
+      "updatedAt": "2026-06-13T10:16:14.529Z"
+    },
+    {
+      "id": "cmqc7a4om003nwcdoy9nlyhsa",
+      "key": "currency",
+      "value": "INR",
+      "createdAt": "2026-06-13T10:16:14.902Z",
+      "updatedAt": "2026-06-13T10:16:14.902Z"
+    },
+    {
+      "id": "cmqc7a4xh003owcdorke1s4j2",
+      "key": "currency_symbol",
+      "value": "₹",
+      "createdAt": "2026-06-13T10:16:15.221Z",
+      "updatedAt": "2026-06-13T10:16:15.221Z"
+    },
+    {
+      "id": "cmqc7a57h003pwcdob8p35juz",
+      "key": "items_per_page",
+      "value": 24,
+      "createdAt": "2026-06-13T10:16:15.582Z",
+      "updatedAt": "2026-06-13T10:16:15.582Z"
+    },
+    {
+      "id": "cmqc7a5ik003qwcdow5q4svvt",
+      "key": "low_stock_alert_threshold",
+      "value": 5,
+      "createdAt": "2026-06-13T10:16:15.980Z",
+      "updatedAt": "2026-06-13T10:16:15.980Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "cmr4y7ikj0001wcskuta4w18m",
+      "email": "shaikharfan1906@gmail.com",
+      "name": "arfan",
+      "password": null,
+      "roleId": "cmqc79ep90000wcdo7z6rdsob",
+      "phone": null,
+      "avatar": "https://lh3.googleusercontent.com/a/ACg8ocJ59f_FW2Dmqgt7M0Mw3ZOTe289plXQYs2qGMMWidZ4hYKftKU=s96-c",
+      "isActive": true,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpiry": null,
+      "refreshTokenHash": "0440df0f6573547b5a720d77979f280614790d585c4d991574c7fb2bd280de74",
+      "createdAt": "2026-07-03T13:07:35.486Z",
+      "updatedAt": "2026-07-03T13:13:36.277Z",
+      "googleId": "116167234764472915552",
+      "emailVerified": true,
+      "firstName": "arfan",
+      "lastLoginAt": "2026-07-03T13:13:33.873Z",
+      "lastLoginIp": "::1",
+      "lastLoginProvider": "GOOGLE",
+      "lastLoginUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+      "lastName": null,
+      "locale": null,
+      "provider": "GOOGLE",
+      "timeZone": null
+    },
+    {
+      "id": "cmr0wf8ia0001wccc52a7ar24",
+      "email": "dalim@gmail.com",
+      "name": "Dalim",
+      "password": "$2b$12$SIGP4iq.Gu7yrUnq7Z7jD.2EcG7Ue3nby6LW7raNbsxYVDvn4RqJi",
+      "roleId": "cmqc79ep90000wcdo7z6rdsob",
+      "phone": "+91 9892247402",
+      "avatar": null,
+      "isActive": true,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpiry": null,
+      "refreshTokenHash": "5e51a15a6dc43ae17597d0d2e27e945bf6379d2cea6ce7f73480374e8248fcd7",
+      "createdAt": "2026-06-30T17:06:31.759Z",
+      "updatedAt": "2026-07-03T09:21:16.074Z",
+      "googleId": null,
+      "emailVerified": false,
+      "firstName": null,
+      "lastLoginAt": null,
+      "lastLoginIp": null,
+      "lastLoginProvider": null,
+      "lastLoginUserAgent": null,
+      "lastName": null,
+      "locale": null,
+      "provider": null,
+      "timeZone": null
+    },
+    {
+      "id": "cmqwayxls0024wcc016adq2ao",
+      "email": "test1@gmail.com",
+      "name": "Test User 1",
+      "password": "$2b$12$2pIp5GAQdnAY987c9JlEpejcJ0.iSxxdB3Z95LzrXsX9/MxW8yX0q",
+      "roleId": "cmqc79ep90000wcdo7z6rdsob",
+      "phone": "+91 9892247402",
+      "avatar": null,
+      "isActive": true,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpiry": null,
+      "refreshTokenHash": "c9eb45233d97bfb8d81d208ebf8e56370678d9cbc4f4585544f3bc3013ad4e8e",
+      "createdAt": "2026-06-27T11:54:54.495Z",
+      "updatedAt": "2026-06-27T12:09:10.775Z",
+      "googleId": null,
+      "emailVerified": false,
+      "firstName": null,
+      "lastLoginAt": null,
+      "lastLoginIp": null,
+      "lastLoginProvider": null,
+      "lastLoginUserAgent": null,
+      "lastName": null,
+      "locale": null,
+      "provider": null,
+      "timeZone": null
+    },
+    {
+      "id": "cmqw9g0il0005wcq0br00z425",
+      "email": "admin@gmail.com",
+      "name": "Admin",
+      "password": "$2b$12$5QT/XaPTRRAIYruHe0ENX.oOM47W3R3kkx9K.rh444qbkiCuQtAKq",
+      "roleId": "cmqc79fa10001wcdowg6rhosk",
+      "phone": null,
+      "avatar": null,
+      "isActive": true,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "resetPasswordToken": null,
+      "resetPasswordExpiry": null,
+      "refreshTokenHash": "13df09df5cfb59f8c63cfbf7a083ecaafbf4aa5d7db0b617b5c08e68e6137892",
+      "createdAt": "2026-06-27T11:12:12.189Z",
+      "updatedAt": "2026-07-03T10:39:37.986Z",
+      "googleId": null,
+      "emailVerified": false,
+      "firstName": null,
+      "lastLoginAt": null,
+      "lastLoginIp": null,
+      "lastLoginProvider": null,
+      "lastLoginUserAgent": null,
+      "lastName": null,
+      "locale": null,
+      "provider": null,
+      "timeZone": null
+    }
+  ],
+  "roles": [
+    {
+      "id": "cmqc79ep90000wcdo7z6rdsob",
+      "name": "CUSTOMER",
+      "createdAt": "2026-06-13T10:15:41.226Z",
+      "updatedAt": "2026-06-13T10:15:41.226Z"
+    },
+    {
+      "id": "cmqc79fa10001wcdowg6rhosk",
+      "name": "ADMIN",
+      "createdAt": "2026-06-13T10:15:41.978Z",
+      "updatedAt": "2026-06-13T10:15:41.978Z"
+    },
+    {
+      "id": "cmqc79fj20002wcdog8dwv7cj",
+      "name": "MANAGER",
+      "createdAt": "2026-06-13T10:15:42.302Z",
+      "updatedAt": "2026-06-13T10:15:42.302Z"
+    },
+    {
+      "id": "cmqc79fss0003wcdon4ct5a1e",
+      "name": "VIEWER",
+      "createdAt": "2026-06-13T10:15:42.652Z",
+      "updatedAt": "2026-06-13T10:15:42.652Z"
+    }
+  ]
+}
